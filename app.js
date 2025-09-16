@@ -18,9 +18,21 @@ app.post("/usuarios/novo", (req, res) => {
         if (senha.length < 4 || !senha) {
             return res.status(400).json({ message: `Erro: Senha inválida` });
         }
+        let usuarios = [];
+        const arquivoJson = "./usuarios.json";
+        const novoUsuario = { nome, email, senha };
 
-        res.status(201).json({ message: `Registro realizado com sucesso!` });
-       
+        if (fs.existsSync(arquivoJson)) {
+            usuarios = JSON.parse(fs.readFileSync(arquivoJson, "utf-8"));
+            usuarios.push(novoUsuario);
+            fs.writeFileSync(arquivoJson, JSON.stringify(usuarios, null, 2), "utf-8");
+        } else {
+            usuarios.push(novoUsuario);
+            fs.writeFileSync(arquivoJson, JSON.stringify(usuarios, null, 2), "utf-8");
+        }
+
+        res.status(201).json({ message: `Registro realizado com sucesso!`, usuario: novoUsuario });
+
     } catch (error) {
         console.error("Erro:", error);
         res.status(500).json({ errorMessage: error });
