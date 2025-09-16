@@ -2,35 +2,23 @@ const express = require("express");
 const app = express();
 const PORT = 8081;
 
-let media = 0;
-
 app.use(express.json());
 
-app.post("/alunos", (req, res) => {
+app.post("/soma", (req, res) => {
     try {
-        const { nome, notas } = req.body;
+        const { numeros } = req.body;
 
-        if (!nome || !notas) {
-            return res.status(400).json({message: "Campos obrigatórios não preenchidos!"});
-        }
-        for (let i = 0; i < notas.length; i++) {
-            
-            if (notas[i] < 0 || notas[i] > 10 || isNaN(notas[i])) {
-                return res.status(400).json({message: "Notas inválidas!"});
+        for (let i = 0; i < numeros.length; i++) {
+
+            if (!numeros[i] || isNaN(numeros[i])) {
+                return res.status(400).json({ message: "Soma não realizada!" });
             }
-            
         }
+        const soma = numeros.reduce((valorAcumulado, notaAtual) => {
+            return valorAcumulado + notaAtual
+        });
 
-        const soma = notas.reduce((valorAcumulado, notaAtual) => {
-            return valorAcumulado + notaAtual});
-
-        media = soma / notas.length;
-
-        if (media > 6) {
-            res.status(201).json( {nome, media, message: "Aprovado(a)!"});
-        }
-
-        res.status(201).json( {nome, media, message: "Reprovado(a)!"});
+        res.status(201).json({ soma });
 
     } catch (error) {
         console.error("Erro:", error);
