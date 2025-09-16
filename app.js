@@ -14,8 +14,8 @@ app.post("/soma", (req, res) => {
                 return res.status(400).json({ message: "Soma não realizada!" });
             }
         }
-        const soma = numeros.reduce((valorAcumulado, notaAtual) => {
-            return valorAcumulado + notaAtual
+        const soma = numeros.reduce((valorAcumulado, numeroAtual) => {
+            return valorAcumulado + numeroAtual
         });
 
         res.status(201).json({ soma });
