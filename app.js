@@ -8,6 +8,10 @@ app.post("/soma", (req, res) => {
     try {
         const { numeros } = req.body;
 
+        if (numeros == "") {
+            return res.status(400).json({message: "Campos obrigatórios não preenchidos!"});
+        }
+
         const numerosValidos = numeros.filter(
             (num) => typeof num === "number" && isNaN(numeros)
         );
