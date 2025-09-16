@@ -8,13 +8,11 @@ app.post("/soma", (req, res) => {
     try {
         const { numeros } = req.body;
 
-        for (let i = 0; i < numeros.length; i++) {
+        const numerosValidos = numeros.filter(
+            (num) => typeof num === "number" && isNaN(numeros)
+        );
 
-            if (!numeros[i] || isNaN(numeros[i])) {
-                return res.status(400).json({ message: "Soma não realizada!" });
-            }
-        }
-        const soma = numeros.reduce((valorAcumulado, numeroAtual) => {
+        const soma = numerosValidos.reduce((valorAcumulado, numeroAtual) => {
             return valorAcumulado + numeroAtual
         });
 
