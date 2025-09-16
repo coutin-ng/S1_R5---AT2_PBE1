@@ -1,26 +1,27 @@
 const express = require("express");
 const app = express();
 const PORT = 8081;
-const fs = require("fs");
+
+let media;
 
 app.use(express.json());
 
-app.post("/usuarios/novo", (req, res) => {
+app.post("/alunos", (req, res) => {
     try {
-        const { usuarios: { nome, email, senha } } = req.body;
+        const { nome, notas } = req.body;
 
-        if (nome.length < 3 || !nome) {
-            return res.status(400).json({ message: `Erro: Nome inválido` });
+        for (let i = 0; i < notas.length; i++) {
+
+            media = (notas[i]) / notas.length;
         }
-        if (!email.includes("@") || !email) {
-            return res.status(400).json({ message: `Erro: Email inválido` });
-        }
-        if (senha.length < 4 || !senha) {
-            return res.status(400).json({ message: `Erro: Senha inválida` });
+        
+
+        if (media > 6) {
+            res.status(201).json({ message: `Nome: ${nome}, Média: ${media}, Aprovado(a)` });
         }
 
-        res.status(201).json({ message: `Registro realizado com sucesso!` });
-       
+        res.status(201).json({ message: `Nome: ${nome}, Média: ${media}, Reprovado(a)` });
+
     } catch (error) {
         console.error("Erro:", error);
         res.status(500).json({ errorMessage: error });
